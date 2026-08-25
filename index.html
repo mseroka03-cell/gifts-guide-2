@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift's Guide 2 | Official App Suite Portal</title>
+    <style>
+        /* Enables smooth scrolling for the entire page */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Navigation Header Styles */
+        .main-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: transparent; /* Makes the background invisible */
+            border-bottom: none; /* Removes the bottom gray line */
+            flex-wrap: wrap; 
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #2c3e50;
+        }
+
+        .brand-name {
+            font-weight: 900; /* Makes the font extra thick */
+            font-size: 1.3rem;
+            letter-spacing: 0.5px; /* Spaces the caps out slightly */
+            color: #2c3e50;
+            text-shadow: 0px 0px 10px rgba(255, 59, 48, 0.8), 0 0 20px rgba(255, 59, 48, 0.4), 1px 2px 4px rgba(0,0,0,0.2); /* Adds the light shadow */
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px; /* Smooths the edges of your logo */
+            object-fit: contain;
+            background-color: transparent;
+            filter: drop-shadow(0 0 8px rgba(255, 59, 48, 0.8))
+        }
+
+        .user-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ecf0f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f8c8d;
+            cursor: pointer;
+        }
+
+        .user-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Layout for the icons on the right */
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        /* Theme Toggle Icon Style */
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f8c8d;
+            cursor: pointer;
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Red Glowing Drop Shadow for All Section Headings */
+        .app-showcase h2,
+        .unified-id-section h2,
+        .founder-section h2 {
+            text-shadow: 0 0 10px rgba(255, 59, 48, 0.8), 0 0 20px rgba(255, 59, 48, 0.4);
+        }
+
+        /* Dark Mode Active States */
+        body.dark-mode {
+            background-color: #121212; 
+            color: #ffffff; /* Forces all standard text and headings to white */
+        }
+        
+        body.dark-mode .brand-name,
+        body.dark-mode .nav-links a {
+            color: #ffffff; 
+        }
+
+        body.dark-mode .theme-toggle,
+        body.dark-mode .user-icon {
+            color: #ffffff; 
+            background: #2a2a2a; 
+        }
+
+        /* App Showcase Dark Mode Adjustments */
+       
+        body.dark-mode .app-card h3 {
+            color: #ffffff;
+        }
+
+        body.dark-mode .app-card p,
+        body.dark-mode .section-subtitle {
+            color: #aaaaaa; /* Light grey so descriptions are easy to read */
+        }
+
+        body.dark-mode .placeholder-logo {
+            background: #2a2a2a;
+            color: #555;
+        }
+
+       /* Forces the active download buttons to stay red in dark mode */
+       body.dark-mode .btn-download:not(.btn-disabled) {
+            background: #ff3b30; 
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 59, 48, 0.4); 
+        }
+        /* Mobile Layout for Navigation Links */
+        .nav-links {
+            display: flex;
+            width: 100%;
+            justify-content: center; /* Centers the links instead of spreading them apart */
+            gap: 2rem; /* Adjust this value (e.g., 1.5rem or 2.5rem) to get the exact spacing you want */
+            order: 3; 
+            margin-top: 1rem;
+            /* Removed the top padding and border for a cleaner transparent look */
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: normal; /* Made slightly bolder to suit the caps */
+            font-size: 0.75rem;
+            text-transform: uppercase; /* Forces the text into ALL CAPS */
+            letter-spacing: 1px; /* Gives the caps a bit of professional breathing room */
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+        /* Barebones Mobile-First Structural CSS */
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem; /* Adds spacing between sections */
+            background-color: #f4f4f4;
+        }
+        
+        section, header, footer, .ad-space {
+            padding: 1.5rem;
+            background: #ffffff;
+            border: 1px solid #ddd;
+        }
+
+        /* Forces everything to stack vertically on mobile */
+        /* Founder Section */
+        .founder-section {
+            background: transparent;
+            border: none;
+            padding: 3rem 1rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        /* Global Hexagon Background */
+        .global-bg-hexagons {
+            position: fixed; /* Locks it to the screen so it stays while you scroll */
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -2; /* Puts it behind everything, but above the dark/light mode background color */
+            pointer-events: none; /* Ensures it doesn't block you from clicking buttons */
+            opacity: 0.08; /* Made a lot fainter! Adjust this number up or down if needed (e.g., 0.05) */
+            
+            /* 3 layers of the same red hexagon */
+            background-image: 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="none" stroke="%23ff3b30" stroke-width="1.5" filter="drop-shadow(0 0 3px %23ff3b30)"><polygon points="25,5 45,15 45,35 25,45 5,35 5,15"/></svg>'),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="none" stroke="%23ff3b30" stroke-width="1.5" filter="drop-shadow(0 0 3px %23ff3b30)"><polygon points="25,5 45,15 45,35 25,45 5,35 5,15"/></svg>'),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="none" stroke="%23ff3b30" stroke-width="1.5" filter="drop-shadow(0 0 3px %23ff3b30)"><polygon points="25,5 45,15 45,35 25,45 5,35 5,15"/></svg>');
+            
+            /* The secret to making them look scattered: completely different sizes */
+            background-size: 200px 200px, 450px 450px, 70px 70px; 
+            
+            /* Shifting the starting positions so they don't line up */
+            background-position: 0 0, 50px 100px, 150px 200px;
+            
+            background-repeat: repeat, repeat, repeat;
+        }
+
+        .founder-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ff3b30; /* A dark border to frame the picture */
+            box-shadow: 0 0 10px rgba(250,59,48,0.4);
+        }
+
+        .founder-content h2 {
+            font-size: 1.2rem;
+            margin: 0;
+            color: #2c3e50;
+            letter-spacing: 1px;
+        }
+
+        .founder-quote {
+            font-style: italic;
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.5;
+            max-width: 400px;
+            margin: 0 auto 0.5rem auto;
+        }
+
+        .founder-name {
+            font-weight: bold;
+            color: #ff3b30;
+            font-size: 0.9rem;
+        }
+
+        /* Dark Mode Adjustments for Founder Section */
+        body.dark-mode .founder-section h2,
+        body.dark-mode .founder-name {
+            color: #ffffff;
+        }
+
+        body.dark-mode .founder-quote {
+            color: #aaaaaa;
+        }
+
+        body.dark-mode .founder-img {
+            border-color: #ff3b30; /* Changes the photo border to blue in dark mode to stand out */
+        }
+        /* Unified ID Section */
+        .unified-id-section {
+            position: relative;
+            background: transparent;
+            border: none;
+            padding: 3rem 1.5rem;
+            margin: 1rem; /* Gives it some breathing room from the edges */
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* The Glowing Corners */
+        .glow-corner {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            border-color: #ff3b30; /* Bright Red */
+            border-style: solid;
+            border-width: 0;
+            /* The drop-shadow filter perfectly traces the two border lines to create the glow */
+            filter: drop-shadow(0 0 6px rgba(255, 59, 48, 0.8)); 
+        }
+
+        .top-left {
+            top: 0; left: 0;
+            border-top-width: 3px;
+            border-left-width: 3px;
+            border-top-left-radius: 16px;
+        }
+
+        .top-right {
+            top: 0; right: 0;
+            border-top-width: 3px;
+            border-right-width: 3px;
+            border-top-right-radius: 16px;
+        }
+
+        .bottom-left {
+            bottom: 0; left: 0;
+            border-bottom-width: 3px;
+            border-left-width: 3px;
+            border-bottom-left-radius: 16px;
+        }
+
+        .bottom-right {
+            bottom: 0; right: 0;
+            border-bottom-width: 3px;
+            border-right-width: 3px;
+            border-bottom-right-radius: 16px;
+        }
+
+        /* Unified ID Typography and Logo */
+        .unified-id-section h2 {
+            font-size: 1.1rem;
+            color: #2c3e50;
+            margin: 0;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+
+        .infinity-icon {
+            width: 50px;
+            height: 25px;
+            color: #ff3b30; /* Red color for the SVG */
+            margin: 0.5rem 0;
+            filter: drop-shadow(0 0 4px rgba(255, 59, 48, 0.5)); /* Adds a slight glow to the logo too */
+        }
+
+        .unified-desc {
+            font-size: 0.85rem;
+            color: #555;
+            margin: 0 0 1rem 0;
+        }
+
+        /* Unified ID Button */
+        .btn-unified {
+            background: transparent;
+            color: #ff3b30;
+            border: 2px solid #ff3b30;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(255, 59, 48, 0.2);
+        }
+
+        /* Dark Mode Adjustments */
+        body.dark-mode .unified-id-section h2 {
+            color: #ffffff;
+        }
+
+        body.dark-mode .unified-desc {
+            color: #aaaaaa;
+        }
+/* App Showcase Section */
+.app-showcase {
+            padding: 2rem 1rem;
+            text-align: center;
+            background: transparent;
+            border: none;
+        }
+
+        .section-subtitle {
+            color: #7f8c8d;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* The 2-Column Mobile Grid */
+        .app-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Forces exactly 2 columns */
+            gap: 1rem; /* Space between cards */
+        }
+
+        /* Individual App Cards */
+        .app-card {
+            background: transparent; 
+            border: 2px solid #ff3b30; /* Solid red border */
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* Outer glow and a subtle inner glow */
+            box-shadow: 0 0 10px rgba(255, 59, 48, 0.6), inset 0 0 5px rgba(255, 59, 48, 0.2);
+        }
+
+        .app-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px; /* Gives the icon that classic app shape */
+            object-fit: cover;
+            margin-bottom: 0.75rem;
+            background: #f4f4f4;
+        }
+
+        /* Styling for the question mark placeholder icon */
+        .placeholder-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #bdc3c7;
+        }
+
+        .app-card h3 {
+            font-size: 0.95rem;
+            margin: 0 0 0.5rem 0;
+            color: #2c3e50;
+        }
+
+        /* Individual App Cards */
+        .app-card {
+            background: transparent; /* Makes the card background invisible */
+            border: 1px solid #e0e0e0; /* Keeps a subtle border to separate the apps */
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Buttons */
+        .btn-download {
+            background: #ff3b30; /* Bright red */
+            color: white;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%; 
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(255, 59, 48, 0.4); /* Red glowing shadow */
+        }
+
+        .btn-disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            color: #ffffff;
+        }
+
+        /* Dark Mode Support for Cards */
+        body.dark-mode .app-card {
+            background: #1e1e1e;
+            border-color: #333;
+        }
+
+        body.dark-mode .app-card h3 {
+            color: #ffffff;
+        }
+
+        body.dark-mode .app-card p,
+        body.dark-mode .section-subtitle {
+            color: #aaaaaa;
+        }
+
+       
+        .ad-space {
+            background: #e0e0e0;
+            text-align: center;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* Hero Section Container */
+        .hero-section {
+            position: relative;
+            z-index: 1; /* Creates a stacking context so the background doesn't disappear */
+            background: transparent;
+            border: none;
+            padding: 4rem 1.5rem;
+            margin: 1rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            overflow: hidden; /* Keeps the background image strictly inside this section */
+        }
+
+        /* Faint Glowing Red Graph Background */
+        .hero-bg-graph {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1; /* Puts it behind the text */
+            opacity: 0.15; /* Makes it feint */
+            
+            /* I've put a coded glowing SVG here so you can see the effect immediately. 
+               To use your PNG, change the url to: url('your-graph-image.png') */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,100 L20,80 L40,85 L60,40 L80,50 L100,10" fill="none" stroke="%23ff3b30" stroke-width="2" filter="drop-shadow(0px 0px 5px %23ff3b30)"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Hero Typography */
+        .hero-section h1 {
+            font-size: 2.2rem;
+            margin: 0;
+            color: #2c3e50; /* Dark grey for light mode */
+            /* This gives it the permanent red glowing drop shadow */
+            text-shadow: 0 0 10px rgba(255, 59, 48, 0.8), 0 0 20px rgba(255, 59, 48, 0.4);
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: #555;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* Hero Button */
+        .btn-hero {
+            background: #ff3b30;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(255, 59, 48, 0.4); /* Red glowing button shadow */
+        }
+
+        /* Dark Mode Adjustments */
+        body.dark-mode .hero-section h1 {
+            color: #ffffff; /* Changes text to white, but keeps the red text-shadow intact! */
+        }
+
+        body.dark-mode .hero-desc {
+            color: #aaaaaa;
+        }
+        /* Glowing Fingerprint Background (Unified ID) */
+        .unified-bg-fingerprint {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            opacity: 0.15; /* Keeps it faint */
+            
+            /* SVG Fingerprint placeholder. Swap with url('your-fingerprint.png') later */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="%23ff3b30" stroke-width="3" stroke-linecap="round" filter="drop-shadow(0px 0px 5px %23ff3b30)"><path d="M 30,80 C 30,40 70,40 70,80" /><path d="M 20,70 C 20,20 80,20 80,70" /><path d="M 40,85 C 40,60 60,60 60,85" /><path d="M 50,45 V 90" /></svg>');
+            background-size: 150px; /* Adjust size of the fingerprint */
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Floating Hexagons Background (Founder) */
+        .founder-bg-hex {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            opacity: 0.15; /* Keeps it faint */
+            
+            /* SVG Hexagon pattern. Swap with url('your-hexagons.png') later */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="none" stroke="%23ff3b30" stroke-width="1.5" filter="drop-shadow(0 0 3px %23ff3b30)"><polygon points="25,5 45,15 45,35 25,45 5,35 5,15"/></svg>');
+            background-size: 40px 40px; /* Tile size for the hexagons */
+            background-position: center;
+            background-repeat: repeat; /* This repeats the hexagons across the entire section */
+        }
+        /* Footer Section */
+        .main-footer {
+            padding: 3rem 1.5rem 1.5rem 1.5rem;
+            text-align: center;
+            background: transparent;
+            /* A subtle border separates the footer from the rest of the page */
+            border-top: 1px solid #e0e0e0; 
+            margin-top: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap; /* Ensures it looks good on narrow mobile screens */
+        }
+
+        /* Matches the top nav but adds the underline */
+        .footer-links a {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: #2c3e50; /* Dark grey for light mode */
+            text-decoration: underline; /* Forced underline per your request */
+            /* Adding a tiny red glow when someone taps or hovers over the link */
+            transition: text-shadow 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            text-shadow: 0 0 8px rgba(255, 59, 48, 0.8);
+        }
+
+        .footer-copy {
+            font-size: 0.75rem;
+            color: #7f8c8d;
+            margin: 0;
+        }
+
+        /* Dark Mode Adjustments */
+        body.dark-mode .main-footer {
+            border-top-color: #333;
+        }
+
+        body.dark-mode .footer-links a {
+            color: #ffffff; /* Turns the links and their underlines white */
+        }
+
+        body.dark-mode .footer-copy {
+            color: #aaaaaa;
+        }
+        /* Ad Space Container */
+        .ad-space {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: transparent;
+        }
+
+        /* Tiny, muted label so it's transparent and honest, but not loud */
+        .ad-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #bdc3c7; /* Light grayish-silver */
+            margin-bottom: 0.5rem;
+        }
+
+        /* The Ad Box itself */
+        .ad-banner {
+            width: 100%;
+            max-width: 400px; /* Keeps it reasonably sized on mobile */
+            height: 90px;
+            /* A dashed border looks like a "cutout" or placeholder, making it feel less intrusive */
+            border: 1px dashed #bdc3c7;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.02); /* Very faint background tint */
+        }
+
+        .ad-placeholder-text {
+            font-size: 0.8rem;
+            color: #bdc3c7;
+            margin: 0;
+        }
+
+        /* Dark Mode Adjustments for Ads */
+        body.dark-mode .ad-label,
+        body.dark-mode .ad-placeholder-text {
+            color: #555555; /* Dims the text significantly in dark mode */
+        }
+
+        body.dark-mode .ad-banner {
+            border-color: #333333; /* Darkens the dashed border to blend into the black background */
+            background: rgba(255, 255, 255, 0.02);
+        }
+        /* Modal Overlay (Background blur) */
+        .modal-overlay {
+            display: none; /* Hidden by default */
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Modal Box */
+        .modal-content {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 350px;
+            text-align: center;
+            position: relative;
+            border: 2px solid #ff3b30;
+            box-shadow: 0 0 15px rgba(255, 59, 48, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .modal-heading {
+            font-size: 0.95rem;
+            color: #2c3e50;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        /* Social Icons Inline */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .social-icons svg {
+            width: 28px;
+            height: 28px;
+            color: #ff3b30;
+            cursor: pointer;
+            transition: filter 0.3s;
+        }
+
+        .social-icons svg:hover {
+            filter: drop-shadow(0 0 8px rgba(255, 59, 48, 0.8));
+        }
+
+        /* Text Box & Send Button */
+        .feedback-text {
+            font-size: 0.85rem;
+            color: #555;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .feedback-box {
+            display: flex;
+            gap: 0.5rem;
+            align-items: stretch; /* Makes button match textarea height */
+        }
+
+        .feedback-box textarea {
+            flex-grow: 1;
+            resize: none;
+            height: 50px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 0.5rem;
+            font-family: inherit;
+            font-size: 0.8rem;
+        }
+
+        .btn-send {
+            background: #ff3b30;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            width: 50px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 10px rgba(255, 59, 48, 0.4);
+        }
+
+        .btn-send svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Bottom Investment Link */
+        .investment-link {
+            font-size: 0.75rem;
+            color: #2c3e50;
+            text-decoration: underline;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        /* Dark Mode Modal Adjustments */
+        body.dark-mode .modal-content {
+            background: #1e1e1e;
+        }
+        body.dark-mode .close-modal { color: #aaa; }
+        body.dark-mode .modal-heading,
+        body.dark-mode .investment-link { color: #fff; }
+        body.dark-mode .feedback-text { color: #ccc; }
+        body.dark-mode .feedback-box textarea {
+            background: #2a2a2a;
+            color: white;
+            border-color: #444;
+        }
+        /* User Modal Button Stack */
+        .user-modal-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn-user-action {
+            background: transparent;
+            color: #ff3b30;
+            border: 2px solid #ff3b30;
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(255, 59, 48, 0.2);
+        }
+
+        /* Muted style for Log Out */
+        .btn-logout {
+            border-color: #7f8c8d;
+            color: #7f8c8d;
+            box-shadow: none;
+        }
+
+        /* Dark Mode Adjustments */
+        body.dark-mode .btn-logout {
+            border-color: #aaaaaa;
+            color: #aaaaaa;
+        }
+        /* About Modal Text Styling */
+        .about-text {
+            font-size: 0.85rem;
+            color: #555;
+            line-height: 1.6; /* Adds breathing room between lines */
+            text-align: left; /* Left alignment is much easier to read for paragraphs */
+            margin-top: 0.5rem;
+        }
+
+        /* Dark Mode Adjustment */
+        body.dark-mode .about-text {
+            color: #cccccc;
+        }
+        /* Scrollable Terms Box */
+        .terms-scroll-box {
+            max-height: 300px; /* Limits the height so it doesn't overflow mobile screens */
+            overflow-y: auto;  /* Adds a vertical scrollbar */
+            text-align: left;
+            padding-right: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .terms-text {
+            font-family: inherit; /* Keeps your main site font */
+            font-size: 0.75rem;
+            color: #555;
+            white-space: pre-wrap; /* Keeps line breaks but wraps long lines to fit the screen */
+            margin: 0;
+        }
+
+        /* Dark Mode Terms Adjustment */
+        body.dark-mode .terms-text {
+            color: #cccccc;
+        }
+    </style>
+</head>
+<body>
+    <!-- NEW: Global Floating Hexagon Background -->
+    <div class="global-bg-hexagons"></div>
+    <!-- 1. Navigation Header -->
+    <header class="main-header">
+        <!-- Logo Area -->
+        <div class="logo-container">
+            <!-- Replace 'your-logo.png' with your actual image file name once you have it -->
+            <img src="logo.png" alt="Gifts Guide Logo" class="logo-img">
+            <span class="brand-name">GIFT'S GUIDE 2</span>
+        </div>
+        
+        <!-- Navigation Links -->
+        <nav class="nav-links">
+            <a href="#apps">Apps</a>
+            <a href="#founder">Founder</a>
+            <a href="#support">Support</a>
+        </nav>
+
+        <!-- Header Actions (Theme Toggle & User Profile) -->
+        <div class="header-actions">
+            <div class="theme-toggle" id="themeToggle">
+                <!-- Moon icon (shows in light mode) -->
+                <svg id="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <!-- Sun icon (shows in dark mode, hidden by default) -->
+                <svg id="sunIcon" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </div>
+            <div class="user-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="hero-section">
+        <!-- The Background Graph Image -->
+        <div class="hero-bg-graph"></div>
+
+        <!-- The 4 Glowing Corners (Reusing our existing classes!) -->
+        <div class="glow-corner top-left"></div>
+        <div class="glow-corner top-right"></div>
+        <div class="glow-corner bottom-left"></div>
+        <div class="glow-corner bottom-right"></div>
+
+        <!-- Content -->
+        <h1>EMPOWER YOUR TRANSITIONS</h1>
+        <p class="hero-desc">Interactive guides built for varsity, life, and mastery.</p>
+        <button class="btn-hero">GET THE APPS</button>
+    </section>
+
+    <!-- 3. Interactive App Showcase -->
+    <section id="apps" class="app-showcase">
+        <h2>OUR APP SUITE</h2>
+        <p class="section-subtitle">Try them all, COMPLETELY FREE!!!</p>
+        
+        <div class="app-grid">
+            <!-- App 1 -->
+            <div class="app-card">
+                <img src="https://via.placeholder.com/80" alt="My City Logo" class="app-logo">
+                <h3>My City</h3>
+                <p>Report and stay knowledgeable about incidents in your city.</p>
+                <button class="btn-download">Download APK</button>
+            </div>
+
+            <!-- App 2 -->
+            <div class="app-card">
+                <img src="https://via.placeholder.com/80" alt="Mixology Logo" class="app-logo">
+                <h3>Mixology</h3>
+                <p>Master classic cocktail recipes and spirit distillation processes.</p>
+                <button class="btn-download">Download APK</button>
+            </div>
+
+            <!-- App 3 -->
+            <div class="app-card">
+                <img src="https://via.placeholder.com/80" alt="Varsity Life Logo" class="app-logo">
+                <h3>Varsity Life</h3>
+                <p>Your ultimate survival guide for varsity and campus life.</p>
+                <button class="btn-download">Download APK</button>
+            </div>
+
+            <!-- App 4 -->
+            <div class="app-card">
+                <img src="https://via.placeholder.com/80" alt="Fitness Journey Logo" class="app-logo">
+                <h3>Fitness Journey</h3>
+                <p>Track your resistance training, fitness, and recovery sessions.</p>
+                <button class="btn-download">Download APK</button>
+            </div>
+
+            <!-- App 5 -->
+            <div class="app-card">
+                <img src="https://via.placeholder.com/80" alt="Budgeting Buddy Logo" class="app-logo">
+                <h3>Budgeting Buddy</h3>
+                <p>Manage your money efficiently and track daily expenses.</p>
+                <button class="btn-download">Download APK</button>
+            </div>
+
+            <!-- App 6 (Placeholder) -->
+            <div class="app-card">
+                <div class="app-logo placeholder-logo">?</div>
+                <h3>More Coming</h3>
+                <p>We are constantly building new tools. Stay tuned for updates.</p>
+                <button class="btn-download btn-disabled">Coming Soon</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Native Ad Space -->
+    <section class="ad-space">
+        <span class="ad-label">Sponsored</span>
+        <div class="ad-banner">
+            <p class="ad-placeholder-text">Ad Placement (728x90)</p>
+        </div>
+    </section>
+
+    <!-- 5. Unified ID Hook -->
+    <section class="unified-id-section">
+        <!-- New Glowing Fingerprint Background -->
+        <div class="unified-bg-fingerprint"></div>
+        
+        <!-- The 4 Glowing Corners -->
+        <div class="glow-corner top-left"></div>
+        <!-- ... (keep the rest of the section exactly as it is) ... -->
+        <div class="glow-corner top-right"></div>
+        <div class="glow-corner bottom-left"></div>
+        <div class="glow-corner bottom-right"></div>
+
+        <h2>UNLOCK THE POWER OF UNIFIED INSIGHTS</h2>
+        
+        <!-- Red Infinity Logo -->
+        <div class="infinity-icon">
+            <svg viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 8C13 8 8 12 8 16C8 20 13 24 19 24C27 24 37 8 45 8C51 8 56 12 56 16C56 20 51 24 45 24C37 24 27 8 19 8Z"></path>
+            </svg>
+        </div>
+
+        <p class="unified-desc">Tired of losing progress across apps? Create a Free Digital ID.</p>
+        <button class="btn-unified">CREATE OPTIONAL DIGITAL ID</button>
+    </section>
+
+    <!-- 6. Trust & Credibility -->
+    <section id="founder" class="founder-section">
+        <!-- New Glowing Hexagon Background -->
+        
+        <h2>MEET THE ARCHITECT</h2>
+        <!-- ... (keep the rest of the section exactly as it is) ... -->
+            <!-- Replace the src link with your actual photo file later -->
+            <img src="Profile.jpeg" alt="Gift Seroka" class="founder-img">
+        </div>
+        
+        <div class="founder-content">
+            <p class="founder-quote">"I am building GIFT'S GUIDE 2 to serve as the structured, accessible digital mentor I wish I always had. It is about empowering users through clear, beautifully engineered digital tools."</p>
+            <p class="founder-name">- GIFT SEROKA</p>
+        </div>
+    </section>
+
+    <!-- Native Ad Space 2 -->
+    <section class="ad-space">
+        <span class="ad-label">Sponsored</span>
+        <div class="ad-banner">
+            <p class="ad-placeholder-text">Ad Placement (728x90)</p>
+        </div>
+    </section>
+
+    <!-- 8. Footer Section -->
+    <footer class="main-footer">
+        <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#terms">Terms</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <p class="footer-copy">© 2026 Gift's Guide 2. All rights reserved.</p>
+    </footer>
+    <!-- Support Modal Popup -->
+    <div id="supportModal" class="modal-overlay">
+        <div class="modal-content">
+            <!-- Close Button -->
+            <span class="close-modal">&times;</span>
+            
+            <!-- Top Text & Social Logos -->
+            <h3 class="modal-heading">You can follow the company media pages</h3>
+            <div class="social-icons">
+                <!-- Instagram -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                <!-- Facebook -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                <!-- X (Twitter) -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 3 10 12 3 21 7 21 12 14.5 17 21 21 21 14 12 21 3 17 3 12 9.5 7 3"></polygon></svg>
+                <!-- LinkedIn -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </div>
+
+            <!-- Feedback Section -->
+            <p class="feedback-text">We would love to hear from you</p>
+            <div class="feedback-box">
+                <textarea placeholder="Leave a comment..."></textarea>
+                <button class="btn-send">
+                    <!-- Send Icon -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
+
+            <!-- Bottom Link -->
+            <a href="#" class="investment-link">Click for investment opportunities</a>
+        </div>
+    </div>
+    <!-- User Profile Modal -->
+    <div id="userModal" class="modal-overlay">
+        <div class="modal-content">
+            <!-- Close Button -->
+            <span class="close-user-modal close-modal">&times;</span>
+            
+            <h3 class="modal-heading">Welcome to the club</h3>
+            
+            <div class="user-modal-links">
+                <button class="btn-user-action">Sign In</button>
+                <button class="btn-user-action">Refer a friend to the app suite</button>
+                <button class="btn-user-action btn-logout">Log Out</button>
+            </div>
+        </div>
+    </div>
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal-overlay">
+        <div class="modal-content">
+            <!-- Close Button -->
+            <span class="close-about-modal close-modal">&times;</span>
+            
+            <h3 class="modal-heading">About Us</h3>
+            
+            <p class="about-text">
+                GIFT'S GUIDES 2 is an umbrella technology entity developing a cohesive ecosystem of interactive mobile applications. The suite targets young adults navigating critical life transitions and exploring specialized hobbies. The strategic vision utilizes a volume-first approach, prioritizing massive user acquisition through high-quality, free digital tools before introducing revenue mechanics. By uniting various applications under a single centralized user account, the platform builds a comprehensive Digital ID for each user. This architecture allows for highly personalized, cross-functional self-improvement guidance that isolated applications simply cannot replicate.
+            </p>
+        </div>
+    </div>
+    <!-- Terms Modal -->
+    <div id="termsModal" class="modal-overlay">
+        <div class="modal-content">
+            <!-- Close Button -->
+            <span class="close-terms-modal close-modal">&times;</span>
+            
+            <h3 class="modal-heading">Terms and Conditions</h3>
+            
+            <!-- Scrollable Text Box Container -->
+            <div class="terms-scroll-box">
+                <pre class="terms-text">TERMS AND CONDITIONS FOR GIFTS GUIDE 2
+========================================================================
+Last Updated: July 2026
+
+Welcome to the website of Gifts Guide 2 ("we," "our," or "us"). By accessing this website, browsing our content, or downloading any of our software packages (including direct Android APK files), you ("the User") agree to be bound by these Terms and Conditions. If you do not agree, you must immediately cease using this website and delete any downloaded files.
+
+------------------------------------------------------------------------
+1. CORPORATE DISCLOSURES & GOVERNING LAW
+------------------------------------------------------------------------
+Under Section 43 of the South African Consumer Protection Act (CPA), we disclose the following operational details:
+*   Owner / Lead Architect: Mr Gift Seroka
+*   Physical Location: Pretoria, Gauteng, South Africa
+*   Primary Email: giftseroka2002@gmail.com
+*   Primary Contact: +27 (0)72 678 9753
+*   Governing Law: This agreement is governed solely by the laws of the Republic of South Africa. Any disputes will be subject to the exclusive jurisdiction of the courts in Pretoria, Gauteng.
+
+------------------------------------------------------------------------
+2. INTELLECTUAL PROPERTY RIGHTS
+------------------------------------------------------------------------
+All proprietary code, web designs, user interfaces, visual assets, brand logos, and structured guide material (including but not limited to the Gifts Guide 2 ecosystem, Varsity Life, and Mixology guides) are the exclusive intellectual property of Mr Gift Seroka/Gifts Guide 2. Unauthorized duplication, distribution, reverse-engineering, or hosting of our applications on external servers is strictly prohibited.
+
+------------------------------------------------------------------------
+3. SOFTWARE DISTRIBUTION & DIRECT APK DOWNLOADS
+------------------------------------------------------------------------
+Gifts Guide 2 distributes its mobile applications directly as Android Application Packages (APKs) hosted exclusively on this website.
+*   Software is provided on an "as-is" and "as-available" basis, without warranties of any kind regarding OS compatibility or device performance.
+*   You are solely responsible for adjusting your device settings to allow "Unknown Sources" installations and for monitoring any mobile data download charges incurred.
+*   Security Warning: To protect your device from cyberthreats, do not download our software from third-party app-mirroring websites. We assume no liability for compromised software downloaded elsewhere.
+
+------------------------------------------------------------------------
+4. OPTIONAL DIGITAL ID REGISTRATION
+------------------------------------------------------------------------
+Users may optionally register for a unified Gifts Guide 2 Digital ID. 
+*   Registration is not a requirement to download basic apps.
+*   If you register, you are responsible for maintaining the security of your login credentials.
+*   We reserve the right to suspend or terminate accounts that violate community guidelines, commit fraud, or disrupt platform security.
+
+------------------------------------------------------------------------
+5. THIRD-PARTY ADVERTISEMENTS
+------------------------------------------------------------------------
+This website displays programmatic and native advertisements. By clicking on any third-party ad banner, you will be redirected to an external platform. We do not endorse, screen, or take liability for the product quality, safety, or legal compliance of advertised third-party services.
+
+------------------------------------------------------------------------
+6. LIMITATION OF LIABILITY
+------------------------------------------------------------------------
+To the maximum extent permitted by South African law, Gifts Guide 2 and its founder, Gift Seroka, shall not be liable for any direct, indirect, or consequential damages (including device instability, data loss, or security incidents) arising from your use of this website or the installation of downloaded applications.</pre>
+            </div>
+        </div>
+    </div>
+    <!-- Privacy Modal -->
+    <div id="privacyModal" class="modal-overlay">
+        <div class="modal-content">
+            <!-- Close Button -->
+            <span class="close-privacy-modal close-modal">&times;</span>
+            
+            <h3 class="modal-heading">Privacy Policy</h3>
+            
+            <!-- Scrollable Text Box Container -->
+            <div class="terms-scroll-box">
+                <pre class="terms-text">PRIVACY POLICY FOR GIFTS GUIDE 2 (POPIA COMPLIANT)
+========================================================================
+Last Updated: July 2026
+
+At Gifts Guide 2, we are fully committed to protecting your personal information and respecting your privacy in strict compliance with the Protection of Personal Information Act (POPIA) of South Africa. 
+
+------------------------------------------------------------------------
+1. INFORMATION WE COLLECT
+------------------------------------------------------------------------
+We collect two categories of information on our platform:
+*   Optional Account Information (Digital ID): If you choose to sign up for a unified Digital ID, we collect your name, email address, and associated app progress metrics to sync your schedules and content across devices.
+*   Automated Technical Data: When you browse our site, we automatically record your IP address, browser type, device details, and download activity via secure analytics tools to optimize website delivery.
+
+------------------------------------------------------------------------
+2. PURPOSE OF DATA PROCESSING
+------------------------------------------------------------------------
+We process your personal details strictly to:
+*   Verify your identity and host your optional, unified Digital ID.
+*   Deliver, synchronize, and update your interactive guides.
+*   Monitor website performance and prevent bot-driven spam attacks.
+*   We will NEVER sell, lease, or share your personal data with third-party marketers without your explicit, opt-in consent.
+
+------------------------------------------------------------------------
+3. AD COOKIES & THIRD-PARTY TRACKING
+------------------------------------------------------------------------
+To keep our suite of mobile applications 100% free of subscriptions and 
+in-app ads, this website displays programmatic advertisements.
+*   Our site utilizes third-party tracking cookies (such as Google AdSense) to serve relevant, non-intrusive advertisements based on your browsing interests.
+*   You may manage your cookie preferences or opt out of non-essential tracking cookies at any time using our Cookie Consent Banner.
+
+------------------------------------------------------------------------
+4. INFORMATION SECURITY & ENCRYPTION
+------------------------------------------------------------------------
+In accordance with Section 19 of the POPI Act, we enforce rigorous 
+technical security standards:
+*   We utilize Secure Sockets Layer (SSL) certificates to enforce HTTPS encryption across our entire site, scrambling all data in transit between your device and our servers.
+*   All Digital ID profile data stored in our cloud databases is securely encrypted at rest.
+
+------------------------------------------------------------------------
+5. YOUR LEGAL RIGHTS UNDER POPIA
+------------------------------------------------------------------------
+As a user residing in the Republic of South Africa, you have the right to:
+*   Access and request a record of the personal data we hold about you.
+*   Request the correction, updating, or deletion of your personal details.
+*   Object to the processing of your data or withdraw your consent.
+
+To exercise any of these rights, please contact our designated Information 
+Officer at giftseroka2002@gmail.com.</pre>
+            </div>
+        </div>
+    </div>
+<!-- Script to handle Dark Mode Toggle -->
+<script>
+    const themeToggle = document.getElementById('themeToggle');
+    const moonIcon = document.getElementById('moonIcon');
+    const sunIcon = document.getElementById('sunIcon');
+    const body = document.body;
+
+    themeToggle.addEventListener('click', () => {
+        // Toggles the dark-mode class on the body
+        body.classList.toggle('dark-mode');
+        
+        // Swaps the sun and moon icons based on the current mode
+        if (body.classList.contains('dark-mode')) {
+            moonIcon.style.display = 'none';
+            sunIcon.style.display = 'block';
+        } else {
+            moonIcon.style.display = 'block';
+            sunIcon.style.display = 'none';
+        }
+    });
+   // --- 1. Support Modal Logic ---
+   const supportLink = document.querySelector('a[href="#support"]');
+        const supportModal = document.getElementById('supportModal');
+        const closeSupportBtn = document.querySelector('#supportModal .close-modal');
+
+        // Open Support modal
+        supportLink.addEventListener('click', (e) => {
+            e.preventDefault(); 
+            supportModal.style.display = 'flex';
+        });
+
+        // Close Support modal
+        closeSupportBtn.addEventListener('click', () => {
+            supportModal.style.display = 'none';
+        });
+
+        // --- 2. User Modal Logic ---
+        const userIcon = document.querySelector('.user-icon');
+        const userModal = document.getElementById('userModal');
+        const closeUserBtn = document.querySelector('.close-user-modal');
+
+        // Open User modal
+        userIcon.addEventListener('click', () => {
+            userModal.style.display = 'flex';
+        });
+
+        // Close User modal
+        closeUserBtn.addEventListener('click', () => {
+            userModal.style.display = 'none';
+        });
+
+        // --- 3. Universal Background Click to Close ---
+        window.addEventListener('click', (e) => {
+            // Closes support modal if background is clicked
+            if (e.target === supportModal) {
+                supportModal.style.display = 'none';
+            }
+            // Closes user modal if background is clicked
+            if (e.target === userModal) {
+                userModal.style.display = 'none';
+            }
+        });
+        // --- 4. About Modal Logic ---
+        const aboutLink = document.querySelector('a[href="#about"]');
+        const aboutModal = document.getElementById('aboutModal');
+        const closeAboutBtn = document.querySelector('.close-about-modal');
+
+        // Open About modal
+        aboutLink.addEventListener('click', (e) => {
+            e.preventDefault(); 
+            aboutModal.style.display = 'flex';
+        });
+
+        // Close About modal
+        closeAboutBtn.addEventListener('click', () => {
+            aboutModal.style.display = 'none';
+        });
+
+        // --- 5. UNIVERSAL Background Click to Close (UPDATED) ---
+        window.addEventListener('click', (e) => {
+            if (e.target === supportModal) {
+                supportModal.style.display = 'none';
+            }
+            if (e.target === userModal) {
+                userModal.style.display = 'none';
+            }
+            if (e.target === aboutModal) {
+                aboutModal.style.display = 'none';
+            }
+        });
+        // --- 6. Terms Modal Logic ---
+        const termsLink = document.querySelector('a[href="#terms"]');
+        const termsModal = document.getElementById('termsModal');
+        const closeTermsBtn = document.querySelector('.close-terms-modal');
+
+        // Open Terms modal
+        termsLink.addEventListener('click', (e) => {
+            e.preventDefault(); 
+            termsModal.style.display = 'flex';
+        });
+
+        // Close Terms modal
+        closeTermsBtn.addEventListener('click', () => {
+            termsModal.style.display = 'none';
+        });
+
+        // --- UNIVERSAL Background Click to Close (UPDATED) ---
+        window.addEventListener('click', (e) => {
+            if (e.target === supportModal) { supportModal.style.display = 'none'; }
+            if (e.target === userModal) { userModal.style.display = 'none'; }
+            if (e.target === aboutModal) { aboutModal.style.display = 'none'; }
+            if (e.target === termsModal) { termsModal.style.display = 'none'; }
+        });
+        // --- 7. Privacy Modal Logic ---
+        const privacyLink = document.querySelector('a[href="#privacy"]');
+        const privacyModal = document.getElementById('privacyModal');
+        const closePrivacyBtn = document.querySelector('.close-privacy-modal');
+
+        // Open Privacy modal
+        privacyLink.addEventListener('click', (e) => {
+            e.preventDefault(); 
+            privacyModal.style.display = 'flex';
+        });
+
+        // Close Privacy modal
+        closePrivacyBtn.addEventListener('click', () => {
+            privacyModal.style.display = 'none';
+        });
+
+        // --- UNIVERSAL Background Click to Close (UPDATED) ---
+        window.addEventListener('click', (e) => {
+            if (e.target === supportModal) { supportModal.style.display = 'none'; }
+            if (e.target === userModal) { userModal.style.display = 'none'; }
+            if (e.target === aboutModal) { aboutModal.style.display = 'none'; }
+            if (e.target === termsModal) { termsModal.style.display = 'none'; }
+            if (e.target === privacyModal) { privacyModal.style.display = 'none'; }
+        });
+</script>
+</body>
+</html>
